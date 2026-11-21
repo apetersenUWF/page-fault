@@ -1,5 +1,6 @@
 CXX = g++
-CXXFLAGS = -std=c++2a -Wall -g
+# Added -O2, -fno-tree-vectorize, and -fno-unroll-loops to protect the code
+CXXFLAGS = -std=c++2a -O2 -fno-tree-vectorize -fno-unroll-loops -Wall -g
 
 # Object file names
 DRIVER = main.o

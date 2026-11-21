@@ -1,5 +1,7 @@
 #include "matrix.hpp"
 
+char matrix[PAGES][PAGE_SIZE];
+
 void writeRow() {
     for (unsigned int i = 0; i < PAGES; i++) {
         for (unsigned int j = 0; j < PAGE_SIZE; j++) {
@@ -16,21 +18,23 @@ void writeCol() {
     }
 }
 
-int readRow() {
-    int sum = 0;
+unsigned long long readRow() {
+    unsigned long long sum = 0;
     for (unsigned int i = 0; i < PAGES; i++) {
         for (unsigned int j = 0; j < PAGE_SIZE; j++) {
-            sum += matrix[i][j];
+            char read = matrix[i][j];
+            sum += read;
         }
     }
     return sum;
 }
 
-int readCol() {
-    int sum = 0;
+unsigned long long readCol() {
+    unsigned long long sum = 0;
     for (unsigned int i = 0; i < PAGE_SIZE; i++) {
         for (unsigned int j = 0; j < PAGES; j++) {
-            sum += matrix[j][i];
+            char read = matrix[j][i];
+            sum += read;
         }
     }
     return sum;
