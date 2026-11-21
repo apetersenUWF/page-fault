@@ -3,7 +3,7 @@ CXXFLAGS = -std=c++2a -Wall -g
 
 # Object file names
 DRIVER = main.o
-INCLUDE = stopwatch.o matrix.o
+INCLUDE = stopwatch.o matrix.o experiments.o
 
 # Executable file names
 EXEC = page-fault
@@ -24,3 +24,6 @@ stopwatch.o:
 
 matrix.o:
 	$(CXX) $(CXXFLAGS) -c matrix.cpp -o matrix.o
+
+experiments.o:
+	$(CXX) $(CXXFLAGS) -c experiments.cpp -o experiments.o
