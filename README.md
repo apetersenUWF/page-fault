@@ -18,7 +18,7 @@ Print to terminal:
 
 Print to csv:
 ```
-./pagefault < file.csv
+./pagefault > file.csv
 ```
 
 ## Notes
