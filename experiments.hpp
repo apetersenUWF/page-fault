@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include "stopwatch.hpp"
-const unsigned int DEFAULT_ITERATIONS = 10;
+const unsigned int ITERATIONS = 10;
 struct ExperimentData {
   std::vector<unsigned long long> readRowTimes;
   std::vector<unsigned long long> readColTimes;
@@ -13,11 +13,12 @@ class Experiment {
     StopWatch timer;
     unsigned long long sumAccumulator;
 
-    std::vector<unsigned long long> runReadRow(unsigned int iterations = DEFAULT_ITERATIONS);
-    std::vector<unsigned long long> runReadCol(unsigned int iterations = DEFAULT_ITERATIONS);
-    std::vector<unsigned long long> runWriteRow(unsigned int iterations = DEFAULT_ITERATIONS);
-    std::vector<unsigned long long> runWriteCol(unsigned int iterations = DEFAULT_ITERATIONS);
+    std::vector<unsigned long long> runReadRow();
+    std::vector<unsigned long long> runReadCol();
+    std::vector<unsigned long long> runWriteRow();
+    std::vector<unsigned long long> runWriteCol();
+    ExperimentData runAllTests();
   public:
     Experiment();
-    ExperimentData run();
+    void run();
 };
