@@ -32,8 +32,6 @@ struct ExperimentData {
 class Experiment {
   private:
     StopWatch timer; //A timer used to get the runtime of the experiments
-    unsigned long long sumAccumulator;  // Accumulates the sums from all the useless read operations
-                                        // Printed at the end so the compiler will be forced to run all of the code
 
     //Each of these functions runs its respective experiment on the read row, read col, etc. memory operations
     //The experiment is repeated ITERATIONS number of times and the runtime of each is recorded

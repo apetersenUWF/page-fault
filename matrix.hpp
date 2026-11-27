@@ -10,7 +10,7 @@
 
 const unsigned int PAGE_SIZE = 4096; //Number of columns in the matrix
 const unsigned int PAGES = 20480; //Number of rows in the matrix
-extern char matrix[PAGES][PAGE_SIZE]; //this is the matrix that will be operated on, declared extern so it can be used in multiple files
+inline char matrix[PAGES][PAGE_SIZE]; //this is the matrix that will be operated on, declared inline so it can be used in multiple files
 
 /*
  * This function writes a character to each element of 'matrix' going row by row

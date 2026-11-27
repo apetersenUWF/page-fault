@@ -16,7 +16,6 @@ using namespace std;
 //Default Constructor
 Experiment::Experiment() {
   timer = StopWatch();
-  sumAccumulator = 0;
 }
 
 //Run the read row-wise experiment
@@ -27,8 +26,14 @@ vector<unsigned long long> Experiment::runReadRow() {
   vector<unsigned long long> times; //declare a vector to store the runtimes
   times.reserve(ITERATIONS); //reserve ITERATIONS length vector
   for (unsigned int i = 0; i < ITERATIONS; i++) { //repeat ITERATIONS times
+    // Initialize to force page allocations
+    for (unsigned int j = 0; j < PAGES; j++) {
+      for (unsigned int k = 0; k < PAGE_SIZE; k++) {
+        matrix[j][k] = i;
+      }
+    }
     timer.start(); //start timing
-    sumAccumulator += readRow(); //run the operation, store the result
+    readRow(); //run the read operation
     timer.stop(); //stop timing
     times.push_back(timer.getElapsedTimeNs()); //record the time
   }
@@ -43,8 +48,14 @@ vector<unsigned long long> Experiment::runReadCol() {
   vector<unsigned long long> times; //declare a vector to store the runtimes
   times.reserve(ITERATIONS); //reserve ITERATIONS length vector
   for (unsigned int i = 0; i < ITERATIONS; i++) { //repeat ITERATIONS times
+    // Initialize to force page allocations
+    for (unsigned int j = 0; j < PAGES; j++) {
+      for (unsigned int k = 0; k < PAGE_SIZE; k++) {
+        matrix[j][k] = i;
+      }
+    }
     timer.start(); //start timing
-    sumAccumulator += readCol(); //run the operation, store the result
+    readCol(); //run the read operation
     timer.stop(); //stop timing
     times.push_back(timer.getElapsedTimeNs()); //record the time
   }
@@ -62,8 +73,6 @@ vector<unsigned long long> Experiment::runWriteRow() {
     timer.start(); //start timing
     writeRow(); //do the operation
     timer.stop(); //stop timing
-    sumAccumulator += readRow();  //useless read to make sure that the compiler doesnt optimize away the writes
-                                  //done outside the timer so only the time for the write is recorded
     times.push_back(timer.getElapsedTimeNs()); //record the time
   }
   return times;
@@ -80,8 +89,6 @@ vector<unsigned long long> Experiment::runWriteCol() {
     timer.start(); //start timing
     writeCol(); //do the operation
     timer.stop(); //stop timing
-    sumAccumulator += readCol();  //useless read to make sure that the compiler doesnt optimize away the writes
-                                  //done outside the timer so only the time for the write is recorded
     times.push_back(timer.getElapsedTimeNs()); //record the time
   }
   return times;
@@ -93,8 +100,6 @@ ExperimentData Experiment::runAllTests() { //run all the tests and package the d
   data.readColTimes = runReadCol();
   data.writeRowTimes = runWriteRow();
   data.writeColTimes = runWriteCol();
-  cerr << sumAccumulator << endl; //output the sum of all the reads so that the compiler is forced to run all the loops
-                                  //output to stderr so it doesnt pollute the csv file output
   return data;
 }
 
