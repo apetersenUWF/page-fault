@@ -26,12 +26,6 @@ vector<unsigned long long> Experiment::runReadRow() {
   vector<unsigned long long> times; //declare a vector to store the runtimes
   times.reserve(ITERATIONS); //reserve ITERATIONS length vector
   for (unsigned int i = 0; i < ITERATIONS; i++) { //repeat ITERATIONS times
-    // Initialize to force page allocations
-    for (unsigned int j = 0; j < PAGES; j++) {
-      for (unsigned int k = 0; k < PAGE_SIZE; k++) {
-        matrix[j][k] = i;
-      }
-    }
     timer.start(); //start timing
     readRow(); //run the read operation
     timer.stop(); //stop timing
@@ -48,12 +42,6 @@ vector<unsigned long long> Experiment::runReadCol() {
   vector<unsigned long long> times; //declare a vector to store the runtimes
   times.reserve(ITERATIONS); //reserve ITERATIONS length vector
   for (unsigned int i = 0; i < ITERATIONS; i++) { //repeat ITERATIONS times
-    // Initialize to force page allocations
-    for (unsigned int j = 0; j < PAGES; j++) {
-      for (unsigned int k = 0; k < PAGE_SIZE; k++) {
-        matrix[j][k] = i;
-      }
-    }
     timer.start(); //start timing
     readCol(); //run the read operation
     timer.stop(); //stop timing
