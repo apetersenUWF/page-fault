@@ -101,12 +101,12 @@ void Experiment::run() { //Run the experiments and print a table of results
   unsigned long long writeRowAvg = 0;
   unsigned long long writeColAvg = 0;
   //print the headers
-  cout  << setw(width) << " "
-        << left << setw(width) << "Read Row"
-        << left << setw(width) << "Read Col"
-        << left << setw(width) << "Write Row"
-        << left << setw(width) << "Write Col"
-        << endl;
+  cout << setw(width) << " "
+       << left << setw(width) << "Read Row"
+       << left << setw(width) << "Read Col"
+       << left << setw(width) << "Write Row"
+       << left << setw(width) << "Write Col"
+       << endl;
   for (unsigned int i = 0; i < ITERATIONS; i++) { //Run everything ITERATIONS times
     //each time, sum the results into the cooresponding average variable
     readRowAvg += data.readRowTimes[i];
@@ -114,25 +114,20 @@ void Experiment::run() { //Run the experiments and print a table of results
     writeRowAvg += data.writeRowTimes[i];
     writeColAvg += data.writeColTimes[i];
 
-    if (i == ITERATIONS-1) { //if this is the final row of the table
-      //print AVERAGE as the row title, then compute and print the averages
-      cout  << left << setw(width) << "AVERAGE"
-            << left << setw(width) << readRowAvg/ITERATIONS
-            << left << setw(width) << readColAvg/ITERATIONS
-            << left << setw(width) << writeRowAvg/ITERATIONS
-            << left << setw(width) << writeColAvg/ITERATIONS
-            << endl;
-    }
-    else { //if this isnt the last row of the table
-      //print the experiment number (1-ITERATIONS)
-      //Then print the result from each experiment
-      cout  << left << setw(width) << i + 1 
-            << left << setw(width) << data.readRowTimes[i]
-            << left << setw(width) << data.readColTimes[i]
-            << left << setw(width) << data.writeRowTimes[i]
-            << left << setw(width) << data.writeColTimes[i]
-            << endl;
-    }
+    //print the experiment number (1-ITERATIONS)
+    //Then print the result from each experiment
+    cout << left << setw(width) << i + 1 
+         << left << setw(width) << data.readRowTimes[i]
+         << left << setw(width) << data.readColTimes[i]
+         << left << setw(width) << data.writeRowTimes[i]
+         << left << setw(width) << data.writeColTimes[i]
+         << endl;
   }
-  
+  //print AVERAGE as the row title, then compute and print the averages
+  cout  << left << setw(width) << "AVERAGE"
+        << left << setw(width) << readRowAvg/ITERATIONS
+        << left << setw(width) << readColAvg/ITERATIONS
+        << left << setw(width) << writeRowAvg/ITERATIONS
+        << left << setw(width) << writeColAvg/ITERATIONS
+        << endl;
 } 
